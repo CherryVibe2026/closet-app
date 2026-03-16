@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人衣橱管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航栏 -->
+        <header class="app-header">
+            <h1>我的衣橱</h1>
+        </header>
+        
+        <!-- 主导航 -->
+        <nav class="main-nav">
+            <ul>
+                <li><button class="nav-btn active" data-page="home">首页</button></li>
+                <li><button class="nav-btn" data-page="add">添加衣服</button></li>
+                <li><button class="nav-btn" data-page="season">按季节查看</button></li>
+                <li><button class="nav-btn" data-page="combine">智能搭配</button></li>
+            </ul>
+        </nav>
+        
+        <!-- 页面内容 -->
+        <main class="page-content">
+            <!-- 首页 -->
+            <section id="home" class="page active">
+                <h2>我的衣橱概览</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-value" id="total-clothes">0</span>
+                        <span class="stat-label">总衣物</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="total-categories">0</span>
+                        <span class="stat-label">分类数</span>
+                    </div>
+                </div>
+                <h3>最近添加</h3>
+                <div class="recent-clothes" id="recent-clothes"></div>
+            </section>
+            
+            <!-- 添加衣服页面 -->
+            <section id="add" class="page">
+                <h2>添加新衣服</h2>
+                <form id="add-clothes-form">
+                    <div class="form-group">
+                        <label for="clothes-image">上传图片</label>
+                        <input type="file" id="clothes-image" accept="image/*" required>
+                        <div class="image-preview" id="image-preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="clothes-category">分类</label>
+                        <select id="clothes-category" required>
+                            <option value="">选择分类</option>
+                            <option value="top">上衣</option>
+                            <option value="pants">裤子</option>
+                            <option value="skirt">裙子</option>
+                            <option value="coat">外套</option>
+                            <option value="shoes">鞋包</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>季节</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="season" value="spring"> 春</label>
+                            <label><input type="checkbox" name="season" value="summer"> 夏</label>
+                            <label><input type="checkbox" name="season" value="autumn"> 秋</label>
+                            <label><input type="checkbox" name="season" value="winter"> 冬</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="clothes-color">颜色</label>
+                        <input type="color" id="clothes-color" value="#000000">
+                    </div>
+                    <div class="form-group">
+                        <label for="clothes-style">风格</label>
+                        <input type="text" id="clothes-style" placeholder="例如：休闲、正式、运动">
+                    </div>
+                    <div class="form-group">
+                        <label for="clothes-occasion">场合</label>
+                        <input type="text" id="clothes-occasion" placeholder="例如：日常、聚会、工作">
+                    </div>
+                    <button type="submit" class="btn-primary">保存</button>
+                </form>
+            </section>
+            
+            <!-- 按季节查看页面 -->
+            <section id="season" class="page">
+                <h2>按季节查看</h2>
+                <div class="season-selector">
+                    <button class="season-btn active" data-season="spring">春季</button>
+                    <button class="season-btn" data-season="summer">夏季</button>
+                    <button class="season-btn" data-season="autumn">秋季</button>
+                    <button class="season-btn" data-season="winter">冬季</button>
+                </div>
+                <div class="season-report" id="season-report"></div>
+                <h3>本季衣橱</h3>
+                <div class="clothes-grid" id="season-clothes"></div>
+            </section>
+            
+            <!-- 智能搭配页面 -->
+            <section id="combine" class="page">
+                <h2>智能搭配</h2>
+                <button class="btn-primary" id="generate-combination">生成搭配</button>
+                <div class="combination-result" id="combination-result"></div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
